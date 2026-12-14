@@ -2101,6 +2101,12 @@ def unused_filter(value):
 def home():
     return page("Home", HOME)
 
+@app.route("/healthz")
+def healthz():
+    with get_db() as db:
+        db.execute("SELECT 1").fetchone()
+    return jsonify(status="ok")
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
     selected_role = request.args.get("role", "customer")

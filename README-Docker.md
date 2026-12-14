@@ -61,4 +61,26 @@ docker compose down -v
 - Browser geolocation and voice features require HTTPS outside localhost. Speech recognition and Kannada speech output vary by browser/device; text search remains available.
 - Back up the `medifind_data` volume and prescription files before updates. Startup migrations are additive and do not reset existing records.
 - Do not use the sample secret from the Compose fallback in a public deployment.
-- The supplied app currently contains all UI markup and CSS inline in `app.py`; no separate frontend build is needed.
+- The supplied app contains its UI markup and CSS inline in `app.py`; `demo_pharmacies.json` is copied into the image for the optional locality demo. No separate frontend build is needed.
+
+## Deploy on Render with Docker
+
+Create one **Web Service** from the repository using the **Docker** runtime. Use the repository root as the Docker context and `./Dockerfile` as the Dockerfile path. Do not set a separate build command or Docker start command: Render builds the Dockerfile, and its `CMD` starts `gunicorn wsgi:app`. The command binds to `0.0.0.0:$PORT` (Render supplies `PORT`; its default is `10000`). Configure the Render HTTP health-check path as `/healthz`; it returns success only after a SQLite query succeeds.
+
+Attach a Render **persistent disk** at exactly `/data` (persistent disks require a paid service). Set these service environment variables:
+
+- `MEDIFIND_DATA_DIR=/data`
+- `MEDIFIND_SECRET` to a long, stable random secret; do not use the example Compose fallback.
+- `MEDIFIND_ENABLE_DEMO_DATA=0`
+- `MEDIFIND_ENABLE_LOCALITY_DEMO=0`
+- `TESSERACT_LANG=eng` (the image installs the `tesseract-ocr` executable)
+
+`PORT` is supplied by Render; do not hard-code it. `MEDIFIND_DEMO_DATA_FILE` is optional and defaults to the included `demo_pharmacies.json`. Optional integrations: set `MEDIFIND_CONTACT_EMAIL` for Nominatim locality lookups; set `GOOGLE_VISION_API_KEY` only if you intend to offer consent-based cloud OCR; set the `MSG91_*` values only after configuring an approved SMS flow and phone verification. Without MSG91 configuration, queued notifications remain pending configuration and are not sent.
+
+The app uses **SQLite via Python's built-in `sqlite3` module**, not Flask-SQLAlchemy. The database path is `/data/medifind.db`; prescription files are stored under `/data/uploads/prescriptions`. Both survive restarts only when written to the mounted disk. The image intentionally excludes the repository's `medifind.db` and `uploads` directory: they can contain customer and prescription data. A new Render disk starts empty and `wsgi.py` creates the schema automatically. To preserve existing records, securely back up and restore the existing database **and its uploads directory** to those mounted paths before directing customer traffic to the new service. The application's legacy-copy helper cannot find the repository database in the image. Never put customer databases, prescriptions, or `.env` secrets in the image or Git.
+
+`MEDIFIND_ENABLE_DEMO_DATA=1` is supported and idempotent (`INSERT OR IGNORE` plus unique constraints), but it inserts illustrative catalogue rows and simulated pharmacy/inventory records into the SQL database. Leave it disabled for production; it does not refresh existing sample prices or quantities on subsequent starts. The separate JSON locality demo also defaults off.
+
+**Do not create a Render Background Worker for `python app.py --sms-worker` with this SQLite deployment.** Render persistent disks are accessible to only one service instance and cannot be shared between the web service and a worker service. Giving the worker its own `/data` disk creates a different database, so it will not see the web service's SMS outbox. The current Compose setup works differently because both containers share a local named volume. Keep the Render worker disabled until the application is deliberately migrated to a shared database/queue design; do not point two services at independent SQLite files. A Render disk also limits the web service to one instance and disables zero-downtime deploys.
+
+The project has no `render.yaml`; create the service and disk in the Render Dashboard using the settings above. The Docker build could not be run in this workspace because the Docker CLI/engine is unavailable. Validate the first image build, disk write permissions, `/healthz`, OCR executable, and secure database/uploads restore in Render before treating deployment as ready.

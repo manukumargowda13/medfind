@@ -13,19 +13,19 @@ RUN groupadd --system app && \
     mkdir -p /data && \
     chown -R app:app /app /data
 
-RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr && \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates tesseract-ocr && \
     rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY --chown=app:app app.py wsgi.py ./
+COPY --chown=app:app app.py wsgi.py demo_pharmacies.json ./
 
 USER app
 
 EXPOSE 5000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/').read()" || exit 1
+    CMD python -c "import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT','5000') + '/healthz',timeout=4).close()"
 
-CMD ["sh", "-c", "gunicorn --workers=1 --threads=4 --timeout=120 --bind=0.0.0.0:${PORT:-5000} wsgi:app"]
+CMD ["sh", "-c", "gunicorn --workers=1 --threads=4 --timeout=120 --access-logfile - --error-logfile - --bind=0.0.0.0:${PORT:-5000} wsgi:app"]

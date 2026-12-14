@@ -327,6 +327,39 @@ class BasketFeatureTests(unittest.TestCase):
                     "SELECT COUNT(*) FROM medicine_price_alerts WHERE customer_id=?", (demo_user_id,),
                 ).fetchone()[0], 0)
 
+    def test_demo_seed_is_idempotent(self):
+        original_data_dir, original_db_path = medifind.DATA_DIR, medifind.DB_PATH
+        isolated_dir = Path(self.tempdir.name) / "idempotent-demo-seed"
+        isolated_dir.mkdir()
+        medifind.DATA_DIR = isolated_dir
+        medifind.DB_PATH = isolated_dir / "medifind.db"
+        try:
+            with patch.dict(os.environ, {"MEDIFIND_ENABLE_DEMO_DATA": "1"}):
+                medifind.init_db()
+                with medifind.get_db() as db:
+                    first_counts = {
+                        table: db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                        for table in ("users", "pharmacies", "medicines", "inventory", "medicine_price_history")
+                    }
+                medifind.init_db()
+                with medifind.get_db() as db:
+                    second_counts = {
+                        table: db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                        for table in ("users", "pharmacies", "medicines", "inventory", "medicine_price_history")
+                    }
+            self.assertEqual(first_counts, second_counts)
+        finally:
+            medifind.DATA_DIR, medifind.DB_PATH = original_data_dir, original_db_path
+
+    def test_health_endpoint_checks_database(self):
+        client = medifind.app.test_client()
+        healthy = client.get("/healthz")
+        self.assertEqual(healthy.status_code, 200)
+        self.assertEqual(healthy.get_json(), {"status": "ok"})
+        with patch.object(medifind, "get_db", side_effect=medifind.sqlite3.OperationalError("database is locked")):
+            unhealthy = client.get("/healthz")
+        self.assertEqual(unhealthy.status_code, 503)
+
     def test_legacy_database_migrates_without_overwriting_existing_data(self):
         original_base_dir = medifind.BASE_DIR
         original_data_dir = medifind.DATA_DIR
