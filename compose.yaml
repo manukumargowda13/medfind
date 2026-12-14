@@ -7,8 +7,37 @@ services:
     environment:
       MEDIFIND_SECRET: ${MEDIFIND_SECRET:-change-this-before-production}
       MEDIFIND_DATA_DIR: /data
+      MEDIFIND_ENABLE_DEMO_DATA: ${MEDIFIND_ENABLE_DEMO_DATA:-0}
+      MEDIFIND_CONTACT_EMAIL: ${MEDIFIND_CONTACT_EMAIL:-}
+      TESSERACT_LANG: ${TESSERACT_LANG:-eng}
+      GOOGLE_VISION_API_KEY: ${GOOGLE_VISION_API_KEY:-}
+      OSM_OVERPASS_URL: ${OSM_OVERPASS_URL:-https://overpass-api.de/api/interpreter}
+      MSG91_AUTHKEY: ${MSG91_AUTHKEY:-}
+      MSG91_FLOW_TEMPLATE_ID: ${MSG91_FLOW_TEMPLATE_ID:-}
+      MSG91_VAR_MEDICINE: ${MSG91_VAR_MEDICINE:-VAR1}
+      MSG91_VAR_PRICE: ${MSG91_VAR_PRICE:-VAR2}
+      MSG91_VAR_PHARMACY: ${MSG91_VAR_PHARMACY:-VAR3}
+      MSG91_VAR_LOCALITY: ${MSG91_VAR_LOCALITY:-VAR4}
     volumes:
       - medifind_data:/data
+    restart: unless-stopped
+    init: true
+  medifind-sms-worker:
+    build: .
+    container_name: medifind-sms-worker
+    environment:
+      MEDIFIND_SECRET: ${MEDIFIND_SECRET:-change-this-before-production}
+      MEDIFIND_DATA_DIR: /data
+      MEDIFIND_ENABLE_DEMO_DATA: ${MEDIFIND_ENABLE_DEMO_DATA:-0}
+      MSG91_AUTHKEY: ${MSG91_AUTHKEY:-}
+      MSG91_FLOW_TEMPLATE_ID: ${MSG91_FLOW_TEMPLATE_ID:-}
+      MSG91_VAR_MEDICINE: ${MSG91_VAR_MEDICINE:-VAR1}
+      MSG91_VAR_PRICE: ${MSG91_VAR_PRICE:-VAR2}
+      MSG91_VAR_PHARMACY: ${MSG91_VAR_PHARMACY:-VAR3}
+      MSG91_VAR_LOCALITY: ${MSG91_VAR_LOCALITY:-VAR4}
+    volumes:
+      - medifind_data:/data
+    command: ["python", "app.py", "--sms-worker"]
     restart: unless-stopped
     init: true
 

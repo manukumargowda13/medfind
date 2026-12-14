@@ -1,0 +1,116 @@
+{
+  "data_label": "DEMO",
+  "coordinate_note": "Illustrative locality and pharmacy coordinates for demo display only; not verified premises.",
+  "inventory_profiles": {
+    "A": [
+      {"label": "DEMO", "medicine_name": "Paracetamol", "strength": "500 mg", "form": "Tablet", "quantity": 30, "price": 24.0},
+      {"label": "DEMO", "medicine_name": "Cetirizine", "strength": "10 mg", "form": "Tablet", "quantity": 12, "price": 31.0},
+      {"label": "DEMO", "medicine_name": "ORS", "strength": "Standard", "form": "Powder", "quantity": 18, "price": 22.0},
+      {"label": "DEMO", "medicine_name": "Omeprazole", "strength": "20 mg", "form": "Capsule", "quantity": 8, "price": 39.5}
+    ],
+    "B": [
+      {"label": "DEMO", "medicine_name": "Paracetamol", "strength": "500 mg", "form": "Tablet", "quantity": 24, "price": 20.5},
+      {"label": "DEMO", "medicine_name": "Cetirizine", "strength": "10 mg", "form": "Tablet", "quantity": 20, "price": 27.5},
+      {"label": "DEMO", "medicine_name": "ORS", "strength": "Standard", "form": "Powder", "quantity": 9, "price": 19.0},
+      {"label": "DEMO", "medicine_name": "Omeprazole", "strength": "20 mg", "form": "Capsule", "quantity": 4, "price": 35.0}
+    ]
+  },
+  "localities": [
+    {
+      "name": "Jayanagar", "aliases": ["Jaya Nagar"],
+      "reference": {"latitude": 12.9250, "longitude": 77.5838},
+      "pharmacies": [
+        {"id": "jayanagar-a", "name": "DEMO Health Pharmacy A - Jayanagar", "address": "DEMO address near Jayanagar 4th Block (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9261, "longitude": 77.5830, "inventory_profile": "A"},
+        {"id": "jayanagar-b", "name": "DEMO Care Pharmacy B - Jayanagar", "address": "DEMO address near Jayanagar 9th Block (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9228, "longitude": 77.5861, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "JP Nagar", "aliases": ["J P Nagar", "J.P. Nagar", "Jayanagar Extension"],
+      "reference": {"latitude": 12.9102, "longitude": 77.5857},
+      "pharmacies": [
+        {"id": "jp-nagar-a", "name": "DEMO Health Pharmacy A - JP Nagar", "address": "DEMO address near JP Nagar 2nd Phase (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9120, "longitude": 77.5845, "inventory_profile": "A"},
+        {"id": "jp-nagar-b", "name": "DEMO Care Pharmacy B - JP Nagar", "address": "DEMO address near JP Nagar 6th Phase (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9080, "longitude": 77.5880, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "BTM Layout", "aliases": ["BTM", "BTM Layout 1st Stage", "BTM Layout 2nd Stage"],
+      "reference": {"latitude": 12.9166, "longitude": 77.6101},
+      "pharmacies": [
+        {"id": "btm-a", "name": "DEMO Health Pharmacy A - BTM Layout", "address": "DEMO address near BTM Layout 1st Stage (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9178, "longitude": 77.6088, "inventory_profile": "A"},
+        {"id": "btm-b", "name": "DEMO Care Pharmacy B - BTM Layout", "address": "DEMO address near BTM Layout 2nd Stage (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9145, "longitude": 77.6120, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "Koramangala", "aliases": ["Kormangala", "Koramangala 5th Block"],
+      "reference": {"latitude": 12.9352, "longitude": 77.6245},
+      "pharmacies": [
+        {"id": "koramangala-a", "name": "DEMO Health Pharmacy A - Koramangala", "address": "DEMO address near Koramangala 5th Block (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9363, "longitude": 77.6231, "inventory_profile": "A"},
+        {"id": "koramangala-b", "name": "DEMO Care Pharmacy B - Koramangala", "address": "DEMO address near Koramangala 8th Block (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9329, "longitude": 77.6260, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "HSR Layout", "aliases": ["HSR", "H.S.R. Layout"],
+      "reference": {"latitude": 12.9121, "longitude": 77.6446},
+      "pharmacies": [
+        {"id": "hsr-a", "name": "DEMO Health Pharmacy A - HSR Layout", "address": "DEMO address near HSR Sector 2 (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9134, "longitude": 77.6432, "inventory_profile": "A"},
+        {"id": "hsr-b", "name": "DEMO Care Pharmacy B - HSR Layout", "address": "DEMO address near HSR Sector 7 (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9103, "longitude": 77.6470, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "Electronic City", "aliases": ["Electronic City Phase 1", "Electronic City Phase 2", "E-City"],
+      "reference": {"latitude": 12.8452, "longitude": 77.6602},
+      "pharmacies": [
+        {"id": "electronic-city-a", "name": "DEMO Health Pharmacy A - Electronic City", "address": "DEMO address near Electronic City Phase 1 (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.8465, "longitude": 77.6588, "inventory_profile": "A"},
+        {"id": "electronic-city-b", "name": "DEMO Care Pharmacy B - Electronic City", "address": "DEMO address near Electronic City Phase 2 (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.8436, "longitude": 77.6621, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "Bannerghatta Road", "aliases": ["Bannerghatta", "Bannerghatta Rd"],
+      "reference": {"latitude": 12.8940, "longitude": 77.6000},
+      "pharmacies": [
+        {"id": "bannerghatta-a", "name": "DEMO Health Pharmacy A - Bannerghatta Road", "address": "DEMO address near Bannerghatta Road (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.8952, "longitude": 77.5986, "inventory_profile": "A"},
+        {"id": "bannerghatta-b", "name": "DEMO Care Pharmacy B - Bannerghatta Road", "address": "DEMO address near Hulimavu (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.8916, "longitude": 77.6020, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "Begur", "aliases": ["Begur Road", "Begur Rd"],
+      "reference": {"latitude": 12.8770, "longitude": 77.6240},
+      "pharmacies": [
+        {"id": "begur-a", "name": "DEMO Health Pharmacy A - Begur", "address": "DEMO address near Begur Road (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.8782, "longitude": 77.6225, "inventory_profile": "A"},
+        {"id": "begur-b", "name": "DEMO Care Pharmacy B - Begur", "address": "DEMO address near Begur (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.8752, "longitude": 77.6262, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "Silk Board", "aliases": ["Silk Board Junction", "Central Silk Board"],
+      "reference": {"latitude": 12.9170, "longitude": 77.6230},
+      "pharmacies": [
+        {"id": "silk-board-a", "name": "DEMO Health Pharmacy A - Silk Board", "address": "DEMO address near Silk Board Junction (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9182, "longitude": 77.6217, "inventory_profile": "A"},
+        {"id": "silk-board-b", "name": "DEMO Care Pharmacy B - Silk Board", "address": "DEMO address near Madiwala (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9152, "longitude": 77.6248, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "Indiranagar", "aliases": ["Indira Nagar", "Indiranagar 100 Feet Road"],
+      "reference": {"latitude": 12.9784, "longitude": 77.6408},
+      "pharmacies": [
+        {"id": "indiranagar-a", "name": "DEMO Health Pharmacy A - Indiranagar", "address": "DEMO address near Indiranagar 100 Feet Road (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9796, "longitude": 77.6393, "inventory_profile": "A"},
+        {"id": "indiranagar-b", "name": "DEMO Care Pharmacy B - Indiranagar", "address": "DEMO address near Indiranagar Metro (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9760, "longitude": 77.6424, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "Whitefield", "aliases": ["White Field", "Whitefield Main Road"],
+      "reference": {"latitude": 12.9698, "longitude": 77.7500},
+      "pharmacies": [
+        {"id": "whitefield-a", "name": "DEMO Health Pharmacy A - Whitefield", "address": "DEMO address near Whitefield Main Road (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9712, "longitude": 77.7484, "inventory_profile": "A"},
+        {"id": "whitefield-b", "name": "DEMO Care Pharmacy B - Whitefield", "address": "DEMO address near Whitefield Railway Station (illustrative)", "contact": "DEMO contact placeholder", "latitude": 12.9680, "longitude": 77.7518, "inventory_profile": "B"}
+      ]
+    },
+    {
+      "name": "Rajajinagar", "aliases": ["Rajaji Nagar", "Rajajinagar 2nd Block"],
+      "reference": {"latitude": 13.0100, "longitude": 77.5550},
+      "pharmacies": [
+        {"id": "rajajinagar-a", "name": "DEMO Health Pharmacy A - Rajajinagar", "address": "DEMO address near Rajajinagar 2nd Block (illustrative)", "contact": "DEMO contact placeholder", "latitude": 13.0112, "longitude": 77.5536, "inventory_profile": "A"},
+        {"id": "rajajinagar-b", "name": "DEMO Care Pharmacy B - Rajajinagar", "address": "DEMO address near Rajajinagar 6th Block (illustrative)", "contact": "DEMO contact placeholder", "latitude": 13.0080, "longitude": 77.5570, "inventory_profile": "B"}
+      ]
+    }
+  ]
+}
