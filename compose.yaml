@@ -1,0 +1,16 @@
+services:
+  medifind:
+    build: .
+    container_name: medifind
+    ports:
+      - "5000:5000"
+    environment:
+      MEDIFIND_SECRET: ${MEDIFIND_SECRET:-change-this-before-production}
+      MEDIFIND_DATA_DIR: /data
+    volumes:
+      - medifind_data:/data
+    restart: unless-stopped
+    init: true
+
+volumes:
+  medifind_data:
